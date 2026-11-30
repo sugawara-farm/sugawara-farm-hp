@@ -721,6 +721,70 @@
       transform: translateY(-2px);
     }
 
+    .submit-btn:disabled {
+      background: var(--ink-soft);
+      cursor: wait;
+      transform: none;
+    }
+
+    .form-error {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: #fbeee8;
+      color: #8a3a1c;
+      font-size: 0.85rem;
+      text-align: left;
+    }
+
+    .order-thanks {
+      max-width: 620px;
+      margin: 0 auto;
+      background: var(--white);
+      border: 2px solid var(--green);
+      border-radius: 18px 32px 18px 32px;
+      padding: 44px 32px;
+      text-align: center;
+      box-shadow: 0 8px 28px rgba(63, 58, 47, 0.10);
+    }
+
+    .order-thanks:focus { outline: none; }
+
+    .order-thanks .thanks-icon {
+      font-size: 2.4rem;
+      color: var(--green);
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    .order-thanks h3 {
+      font-family: "Shippori Mincho", serif;
+      font-size: clamp(1.1rem, 5vw, 1.4rem);
+      color: var(--green-deep);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      margin-bottom: 16px;
+    }
+
+    .order-thanks p { margin-bottom: 14px; text-align: left; }
+
+    .order-thanks .thanks-note { font-size: 0.82rem; color: var(--ink-soft); }
+
+    .thanks-again {
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--green-deep);
+      background: transparent;
+      border: 2px solid var(--green);
+      border-radius: 999px;
+      padding: 10px 28px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+
+    .thanks-again:hover { background: var(--green); color: #fff; }
+
     /* ===== お問い合わせ ===== */
     #contact { background: var(--white); }
 
@@ -1195,8 +1259,22 @@
 
         <div class="form-submit">
           <button type="submit" class="submit-btn">注文内容を送信する</button>
+          <p class="form-error" role="alert" hidden>
+            送信できませんでした。通信状況をご確認のうえ、もう一度「注文内容を送信する」を押してください。<br>
+            うまくいかない場合は、お手数ですが <a href="mailto:farm.sgwr@gmail.com">farm.sgwr@gmail.com</a> までメールでご注文ください。
+          </p>
         </div>
       </form>
+
+      <!-- 送信完了のお知らせ（送信に成功すると、フォームの代わりに表示） -->
+      <div class="order-thanks" tabindex="-1" hidden>
+        <svg class="icon thanks-icon"><use href="#ic-sprout"/></svg>
+        <h3>ご注文を受け付けました</h3>
+        <p>ご注文いただき、ありがとうございます。<br>
+          内容を確認のうえ、2〜3日以内に農園より<strong>合計金額（送料込み）とお振込先</strong>をメールでお知らせいたします。</p>
+        <p class="thanks-note">※ 数日たってもメールが届かない場合は、迷惑メールフォルダをご確認いただくか、<a href="mailto:farm.sgwr@gmail.com">farm.sgwr@gmail.com</a> までお問い合わせください。</p>
+        <button type="button" class="thanks-again">続けて別のご注文をする</button>
+      </div>
     </div>
   </section>
 
@@ -1257,16 +1335,56 @@
 
     document.querySelectorAll(".fade-in").forEach((el) => observer.observe(el));
 
-    // ご注文数がすべて「なし」のまま送信されないようにする
     (function () {
-      var selects = document.querySelectorAll(".order-form .qty-select");
-      if (!selects.length) return;
+      var form = document.querySelector(".order-form");
+      if (!form) return;
+      var selects = form.querySelectorAll(".qty-select");
+      var button = form.querySelector(".submit-btn");
+      var errorBox = form.querySelector(".form-error");
+      var thanks = document.querySelector(".order-thanks");
+      var buttonLabel = button.textContent;
+
+      // ご注文数がすべて「なし」のまま送信されないようにする
       function check() {
         var any = Array.prototype.some.call(selects, function (s) { return s.value !== "なし"; });
         selects[0].setCustomValidity(any ? "" : "ご注文の商品を1つ以上お選びください");
       }
       Array.prototype.forEach.call(selects, function (s) { s.addEventListener("change", check); });
       check();
+
+      // ページを移動せずに送信し、成功したら「受け付けました」を表示して入力欄を空にする
+      form.addEventListener("submit", function (e) {
+        if (!window.fetch || !window.FormData) return; // 古いブラウザは従来どおり送信
+        e.preventDefault();
+        errorBox.hidden = true;
+        button.disabled = true;
+        button.textContent = "送信しています…";
+
+        fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { "Accept": "application/json" }
+        }).then(function (res) {
+          if (!res.ok) throw new Error("status " + res.status);
+          form.reset();
+          check();
+          form.hidden = true;
+          thanks.hidden = false;
+          thanks.scrollIntoView({ block: "center" });
+          thanks.focus({ preventScroll: true });
+        }).catch(function () {
+          errorBox.hidden = false;
+        }).then(function () {
+          button.disabled = false;
+          button.textContent = buttonLabel;
+        });
+      });
+
+      thanks.querySelector(".thanks-again").addEventListener("click", function () {
+        thanks.hidden = true;
+        form.hidden = false;
+        form.scrollIntoView({ block: "start" });
+      });
     })();
   </script>
 
