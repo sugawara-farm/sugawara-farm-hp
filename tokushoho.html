@@ -5,19 +5,990 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>特定商取引法に基づく表記 | 菅原農園</title>
   <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="theme-color" content="#3c5535">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #f7f3e8;
+      --cream-deep: #efe8d6;
+      --ink: #3f3a2f;
+      --ink-soft: #6f6857;
+      --green: #5a7a4c;
+      --green-deep: #40573a;
+      --brown: #8a6d4b;
+      --line: #ded5bf;
+      --white: #fffdf6;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.9;
+      letter-spacing: 0.04em;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    a { color: inherit; }
+
+    .serif { font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif; }
+
+    /* ===== 手描き風アイコン ===== */
+    .icon {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      vertical-align: -0.12em;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ===== ヘッダー ===== */
+    .top-bar {
+      background: var(--green-deep);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 10px 20px;
+      text-align: center;
+      letter-spacing: 0.1em;
+    }
+
+    .top-bar .icon {
+      font-size: 1.1rem;
+      margin-right: 6px;
+      color: #cfdcc4;
+    }
+
+    header {
+      background: var(--cream);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      font-family: "Shippori Mincho", serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.25;
+      text-decoration: none;
+    }
+
+    .logo-icons {
+      display: flex;
+      gap: 7px;
+      color: var(--green-deep);
+      font-size: 1.05rem;
+      margin-bottom: 2px;
+    }
+
+    .logo small {
+      display: block;
+      font-family: "Caveat", cursive;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--brown);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      display: block;
+      text-align: center;
+      line-height: 1.4;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--green); }
+
+    nav a span {
+      display: block;
+      font-family: "Caveat", cursive;
+      font-size: 0.85rem;
+      color: var(--brown);
+    }
+
+    /* ===== ヒーロー ===== */
+    .hero {
+      position: relative;
+      height: min(78vh, 640px);
+      min-height: 440px;
+      overflow: hidden;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(34, 36, 26, 0.28) 0%, rgba(34, 36, 26, 0.55) 100%);
+    }
+
+    .hero-text {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      padding: 0 20px 60px;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-catch {
+      font-family: "Shippori Mincho", serif;
+      font-size: clamp(1.7rem, 4.6vw, 3rem);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      margin-bottom: 22px;
+    }
+
+    .hero-catch span { display: inline-block; }
+
+    .hero-place {
+      font-family: "Shippori Mincho", serif;
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      letter-spacing: 0.18em;
+      margin-bottom: 34px;
+    }
+
+    .hero-place span { display: inline-block; }
+
+    .hero-btn {
+      display: inline-block;
+      background: #fff;
+      color: var(--green-deep);
+      border: 2px solid var(--green);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 14px 44px;
+      border-radius: 999px;
+      letter-spacing: 0.12em;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+      text-shadow: none;
+    }
+
+    .hero-btn:hover {
+      background: var(--green);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ===== お知らせバー ===== */
+    .news-bar {
+      position: relative;
+      z-index: 3;
+      max-width: 920px;
+      margin: -44px auto 0;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 8px 30px rgba(63, 58, 47, 0.12);
+      padding: 20px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .news-item {
+      display: flex;
+      gap: 14px;
+      align-items: baseline;
+      font-size: 0.92rem;
+      flex-wrap: wrap;
+    }
+
+    .news-item time {
+      color: var(--green-deep);
+      font-weight: 700;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .news-item .icon { color: var(--green); }
+
+    /* ===== 波の区切り ===== */
+    .wave {
+      display: block;
+      width: 100%;
+      height: 52px;
+    }
+
+    .wave svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ===== セクション共通 ===== */
+    section { padding: 88px 20px 96px; }
+
+    .section-inner { max-width: 1000px; margin: 0 auto; }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-head .head-icon {
+      font-size: 2rem;
+      color: var(--green);
+      display: block;
+      margin: 0 auto 6px;
+      width: 1em;
+      height: 1em;
+    }
+
+    .section-head .en {
+      font-family: "Caveat", cursive;
+      font-size: 1.55rem;
+      color: var(--brown);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .section-head h2 {
+      font-family: "Shippori Mincho", serif;
+      font-size: clamp(1.5rem, 3.4vw, 2rem);
+      font-weight: 600;
+      letter-spacing: 0.18em;
+    }
+
+    .section-head .flourish {
+      display: block;
+      width: 150px;
+      height: 18px;
+      margin: 14px auto 0;
+      color: var(--green);
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .section-head .lead {
+      margin-top: 14px;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+
+    /* ===== 農園紹介 ===== */
+    #about { background: var(--cream); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-text p { margin-bottom: 1.4em; }
+
+    .about-text .quote {
+      font-family: "Shippori Mincho", serif;
+      font-size: 1.15rem;
+      color: var(--green-deep);
+      border-left: 3px solid var(--green);
+      padding-left: 16px;
+      margin: 1.8em 0;
+      letter-spacing: 0.08em;
+    }
+
+    .about-img {
+      border-radius: 24px 48px 24px 48px;
+      overflow: hidden;
+      box-shadow: 0 10px 34px rgba(63, 58, 47, 0.16);
+    }
+
+    .about-img img { height: 100%; object-fit: cover; }
+
+    /* ===== ギャラリー ===== */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 1000px;
+      margin: 64px auto 0;
+    }
+
+    .gallery figure {
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+    }
+
+    .gallery figure:nth-child(1) { border-radius: 38px 16px 38px 16px; }
+    .gallery figure:nth-child(2) { border-radius: 16px 38px 16px 38px; }
+    .gallery figure:nth-child(3) { border-radius: 38px 16px 38px 16px; }
+
+    .gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery figure:hover img { transform: scale(1.05); }
+
+    /* ===== 商品 ===== */
+    #products { background: var(--white); }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 20px 34px 20px 34px;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(63, 58, 47, 0.10);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 34px rgba(63, 58, 47, 0.16);
+    }
+
+    .product-img {
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+    }
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-body {
+      padding: 26px 28px 30px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-name-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .product-name-row .icon {
+      font-size: 1.7rem;
+      color: var(--green-deep);
+      align-self: center;
+    }
+
+    .product-name {
+      font-family: "Shippori Mincho", serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+
+    .product-en {
+      font-family: "Caveat", cursive;
+      font-size: 1.05rem;
+      color: var(--brown);
+    }
+
+    .product-season {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--green);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      border-radius: 999px;
+      padding: 3px 14px;
+      margin-bottom: 14px;
+    }
+
+    .product-season.limited { background: var(--brown); }
+
+    .product-copy {
+      font-family: "Shippori Mincho", serif;
+      color: var(--green-deep);
+      font-size: 1.02rem;
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .product-price {
+      margin: 14px 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--green-deep);
+      line-height: 1.8;
+    }
+
+    .product-desc {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+
+    /* ===== 注文 ===== */
+    #order { background: var(--cream-deep); }
+
+    .price-box {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px 32px 18px 32px;
+      text-align: center;
+      padding: 40px 24px;
+      max-width: 620px;
+      margin: 0 auto 60px;
+    }
+
+    .price-item {
+      font-family: "Shippori Mincho", serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .price-value {
+      font-family: "Shippori Mincho", serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--green-deep);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .price-value span {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .price-note {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      text-align: left;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .price-list {
+      list-style: none;
+      max-width: 480px;
+      margin: 0 auto 22px;
+    }
+
+    .price-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 12px 4px;
+      border-bottom: 1px dashed var(--line);
+      text-align: left;
+    }
+
+    .price-name {
+      font-family: "Shippori Mincho", serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+    }
+
+    .price-amount {
+      font-family: "Shippori Mincho", serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--green-deep);
+      white-space: nowrap;
+    }
+
+    .price-amount small {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-left: 2px;
+    }
+
+    .order-flow { max-width: 720px; margin: 0 auto 64px; }
+
+    .order-flow h3 {
+      font-family: "Shippori Mincho", serif;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      margin-bottom: 28px;
+    }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      counter-reset: step;
+    }
+
+    .flow-step {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px 22px 14px 22px;
+      padding: 22px 16px;
+      text-align: center;
+      position: relative;
+      counter-increment: step;
+    }
+
+    .flow-step::before {
+      content: counter(step);
+      display: block;
+      width: 34px;
+      height: 34px;
+      line-height: 34px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-weight: 700;
+      font-family: "Shippori Mincho", serif;
+    }
+
+    .flow-step strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      letter-spacing: 0.08em;
+    }
+
+    .flow-step p {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      line-height: 1.7;
+      text-align: left;
+    }
+
+    /* フォーム */
+    .order-form {
+      max-width: 620px;
+      margin: 0 auto;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px 32px 18px 32px;
+      padding: 44px 36px;
+      box-shadow: 0 8px 28px rgba(63, 58, 47, 0.10);
+    }
+
+    .form-group { margin-bottom: 24px; }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .required {
+      display: inline-block;
+      background: #b0522e;
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      border-radius: 4px;
+      padding: 1px 8px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 0.95rem;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--cream);
+      color: var(--ink);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--green);
+      background: #fff;
+    }
+
+    .form-group textarea { min-height: 110px; resize: vertical; }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .form-group .qty-row label {
+      margin-bottom: 0;
+      font-weight: 500;
+    }
+
+    .form-group .qty-row select {
+      width: 120px;
+      flex-shrink: 0;
+    }
+
+    .qty-hint {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+    }
+
+    .form-submit { text-align: center; margin-top: 34px; }
+
+    .submit-btn {
+      font: inherit;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      color: #fff;
+      background: var(--green);
+      border: none;
+      border-radius: 999px;
+      padding: 15px 56px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .submit-btn:hover {
+      background: var(--green-deep);
+      transform: translateY(-2px);
+    }
+
+    /* ===== お問い合わせ ===== */
+    #contact { background: var(--white); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-family: "Shippori Mincho", serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      margin-bottom: 18px;
+    }
+
+    .contact-info p { margin-bottom: 12px; font-size: 0.95rem; }
+
+    .contact-note { color: var(--ink-soft); font-size: 0.85rem; }
+
+    .contact-map iframe {
+      width: 100%;
+      height: 280px;
+      border: 0;
+      border-radius: 18px 32px 18px 32px;
+      box-shadow: 0 6px 22px rgba(63, 58, 47, 0.12);
+    }
+
+    /* ===== フッター ===== */
+    footer {
+      background: var(--ink);
+      color: #d9d4c5;
+      text-align: center;
+      padding: 48px 20px 36px;
+      font-size: 0.85rem;
+    }
+
+    .footer-icons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      font-size: 1.6rem;
+      color: #b3a888;
+      margin-bottom: 16px;
+    }
+
+    .footer-logo {
+      font-family: "Shippori Mincho", serif;
+      font-size: 1.3rem;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .footer-en {
+      font-family: "Caveat", cursive;
+      font-size: 1rem;
+      color: #b3a888;
+      margin-bottom: 20px;
+    }
+
+    footer a { color: #d9d4c5; }
+
+    footer .copy { margin-top: 20px; font-size: 0.78rem; color: #9a947f; }
+
+    /* ===== ふわっと表示（JSが動く環境でのみ隠す） ===== */
+    .fade-in {
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .js .fade-in:not(.visible) {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    /* ===== レスポンシブ ===== */
+    @media (max-width: 820px) {
+      .top-bar {
+        font-size: 0.74rem;
+        padding: 7px 14px;
+        letter-spacing: 0.06em;
+      }
+
+      header { position: static; }
+
+      .header-inner {
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px 16px;
+      }
+
+      .logo { text-align: center; font-size: 1.35rem; }
+      .logo-icons { justify-content: center; }
+
+      nav ul { gap: 10px; flex-wrap: wrap; justify-content: center; }
+      nav a { font-size: 0.82rem; letter-spacing: 0.02em; }
+      nav a span { display: none; }
+
+      section { padding: 64px 18px 72px; }
+
+      .about-grid,
+      .contact-grid,
+      .products-grid { grid-template-columns: 1fr; }
+
+      .about-img { order: -1; }
+
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .gallery figure:last-child { grid-column: span 2; aspect-ratio: 16 / 7; }
+
+      .flow-steps { grid-template-columns: 1fr 1fr; }
+
+      .news-bar { margin: -34px 16px 0; }
+
+      .order-form { padding: 32px 22px; }
+
+      .wave { height: 34px; }
+    }
+
+    /* ===== 特定商取引法ページ ===== */
+    .legal-table {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px 32px 18px 32px;
+      overflow: hidden;
+    }
+
+    .legal-table th,
+    .legal-table td {
+      padding: 18px 22px;
+      border-bottom: 1px dashed var(--line);
+      text-align: left;
+      font-size: 0.92rem;
+      vertical-align: top;
+    }
+
+    .legal-table tr:last-child th,
+    .legal-table tr:last-child td { border-bottom: none; }
+
+    .legal-table th {
+      font-family: "Shippori Mincho", serif;
+      font-weight: 600;
+      color: var(--green-deep);
+      background: var(--cream-deep);
+      width: 32%;
+      letter-spacing: 0.06em;
+    }
+
+    .legal-note {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+    }
+
+    .legal-back {
+      text-align: center;
+      margin-top: 48px;
+    }
+
+    .legal-back a {
+      display: inline-block;
+      color: var(--green-deep);
+      border: 2px solid var(--green);
+      border-radius: 999px;
+      padding: 10px 32px;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .legal-back a:hover { background: var(--green); color: #fff; }
+
+    @media (max-width: 600px) {
+      .legal-table th,
+      .legal-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .legal-table th {
+        border-bottom: none;
+        padding-bottom: 6px;
+      }
+
+      .legal-table td { padding-top: 8px; }
+    }
+  </style>
 </head>
 <body>
+
+  <!-- 手描き風イラスト定義（ページ内で使い回し） -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- 長芋 -->
+      <symbol id="ic-nagaimo" viewBox="0 0 64 64">
+        <g transform="rotate(-35 32 32)">
+          <path d="M16 24 L44 24 C51 24 51 40 44 40 L16 40"/>
+          <ellipse cx="16" cy="32" rx="4.5" ry="8"/>
+          <path d="M26 29 l2 2 M34 33 l2 2 M39 27 l2 2 M30 36 l2 2" stroke-width="2"/>
+          <path d="M50 30 l5 -2 M31 24 l-1.5 -4.5 M25 40 l-2 4.5" stroke-width="2.2"/>
+        </g>
+      </symbol>
+      <!-- ごぼう -->
+      <symbol id="ic-gobo" viewBox="0 0 64 64">
+        <path d="M21 6 C18 22 19 42 25 58"/>
+        <path d="M34 4 C32 24 34 44 38 60"/>
+        <path d="M46 8 C42 22 43 42 48 56"/>
+        <path d="M22 22 l-4 1 M36 32 l-5 1 M45 42 l4 1" stroke-width="2.2"/>
+      </symbol>
+      <!-- 稲穂 -->
+      <symbol id="ic-rice" viewBox="0 0 64 64">
+        <path d="M30 60 C30 46 32 33 39 19"/>
+        <path d="M30 60 C23 52 20 42 23 31"/>
+        <ellipse cx="42" cy="14" rx="3" ry="5.5" transform="rotate(28 42 14)" stroke-width="2.4"/>
+        <ellipse cx="47" cy="21" rx="3" ry="5.5" transform="rotate(55 47 21)" stroke-width="2.4"/>
+        <ellipse cx="36" cy="12" rx="3" ry="5.5" transform="rotate(5 36 12)" stroke-width="2.4"/>
+        <ellipse cx="49" cy="29" rx="3" ry="5.5" transform="rotate(75 49 29)" stroke-width="2.4"/>
+      </symbol>
+      <!-- メロン -->
+      <symbol id="ic-melon" viewBox="0 0 64 64">
+        <circle cx="32" cy="38" r="18"/>
+        <path d="M32 20 v-8" stroke-width="3.4"/>
+        <path d="M24 10 C29 8 35 8 40 10" stroke-width="3.4"/>
+        <path d="M21 25 C25 32 25 45 21 51 M32 20 C33 30 33 47 32 56 M43 25 C39 32 39 45 43 51" stroke-width="1.6" opacity="0.8"/>
+        <path d="M15 31 C24 34 40 34 49 31 M14 39 C24 41 40 41 50 39 M17 46 C25 49 39 49 47 46" stroke-width="1.6" opacity="0.8"/>
+      </symbol>
+      <!-- 芽 -->
+      <symbol id="ic-sprout" viewBox="0 0 64 64">
+        <path d="M32 58 C31 48 31 39 32 30"/>
+        <path d="M31 34 C22 33 15 26 13 16 C24 17 30 23 31 32 Z"/>
+        <path d="M33 30 C34 20 41 13 51 12 C50 23 42 30 33 32 Z"/>
+      </symbol>
+      <!-- 太陽 -->
+      <symbol id="ic-sun" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="11"/>
+        <path d="M32 10 v6 M32 48 v6 M10 32 h6 M48 32 h6 M17 17 l4.5 4.5 M42.5 42.5 L47 47 M47 17 l-4.5 4.5 M21.5 42.5 L17 47" stroke-width="2.6"/>
+      </symbol>
+      <!-- 手紙 -->
+      <symbol id="ic-mail" viewBox="0 0 64 64">
+        <rect x="10" y="17" width="44" height="31" rx="5"/>
+        <path d="M13 21 L32 37 L51 21"/>
+      </symbol>
+      <!-- つる草の飾り線 -->
+      <symbol id="flourish-line" viewBox="0 0 150 18">
+        <path d="M5 10 C30 4 50 15 75 9 C100 3 120 15 145 9"/>
+        <path d="M46 10 C44 4 39 2 34 2 C36 8 41 10 46 10 Z" stroke-width="2"/>
+        <path d="M104 8 C106 13 111 15 116 15 C114 9 109 7 104 8 Z" stroke-width="2"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="top-bar"><svg class="icon"><use href="#ic-nagaimo"/></svg>北海道安平町の菅原農園｜長芋・ごぼう・米を産地直送</div>
 
   <!-- ヘッダー -->
   <header>
     <div class="header-inner">
-      <div class="logo">
-        菅原農園<span>Sugawara Farm / 北海道</span>
-      </div>
+      <a href="index.html" class="logo">
+        <span class="logo-icons">
+          <svg class="icon"><use href="#ic-nagaimo"/></svg>
+          <svg class="icon"><use href="#ic-gobo"/></svg>
+          <svg class="icon"><use href="#ic-rice"/></svg>
+          <svg class="icon"><use href="#ic-melon"/></svg>
+        </span>
+        菅原農園<small>Sugawara Farm — Hokkaido</small>
+      </a>
       <nav>
         <ul>
-          <li><a href="index.html">トップへ戻る</a></li>
+          <li><a href="index.html#about">農園紹介<span>Concept</span></a></li>
+          <li><a href="index.html#products">農園の恵み<span>Products</span></a></li>
+          <li><a href="index.html#order">ご注文<span>Order</span></a></li>
+          <li><a href="index.html#contact">お問い合わせ<span>Contact</span></a></li>
         </ul>
       </nav>
     </div>
@@ -25,7 +996,12 @@
 
   <section>
     <div class="section-inner">
-      <h2 class="section-title">特定商取引法に基づく表記</h2>
+      <div class="section-head">
+        <svg class="icon head-icon"><use href="#ic-sprout"/></svg>
+        <span class="en">Legal Notice</span>
+        <h2>特定商取引法に基づく表記</h2>
+        <svg class="flourish"><use href="#flourish-line"/></svg>
+      </div>
 
       <table class="legal-table">
         <tr>
@@ -85,14 +1061,22 @@
         </tr>
       </table>
 
-      <p class="legal-back"><a href="index.html">← トップページへ戻る</a></p>
+      <p class="legal-back"><a href="index.html">トップページへ戻る</a></p>
     </div>
   </section>
 
   <!-- フッター -->
   <footer>
-    <p>菅原農園 — 北海道</p>
-    <p>&copy; 2026 Sugawara Farm. All rights reserved.</p>
+    <div class="footer-icons">
+      <svg class="icon"><use href="#ic-nagaimo"/></svg>
+      <svg class="icon"><use href="#ic-gobo"/></svg>
+      <svg class="icon"><use href="#ic-rice"/></svg>
+      <svg class="icon"><use href="#ic-melon"/></svg>
+    </div>
+    <p class="footer-logo">菅原農園</p>
+    <p class="footer-en">Sugawara Farm — Hokkaido</p>
+    <p><a href="tokushoho.html">特定商取引法に基づく表記</a></p>
+    <p class="copy">&copy; 2026 Sugawara Farm. All rights reserved.</p>
   </footer>
 
 </body>
